@@ -1,0 +1,19 @@
+{
+  "name": "Kumon Assistant Dashboard",
+  "short_name": "Assistant Dashboard",
+  "description": "Kumon Assistant Dashboard launcher",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edfbf5",
+  "theme_color": "#bcefd9",
+  "icons": [
+    {
+      "src": "assistant-dashboard.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
