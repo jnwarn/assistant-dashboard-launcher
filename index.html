@@ -14,9 +14,65 @@
   <link rel="manifest" href="manifest.webmanifest">
   <script>
     (() => {
-      const destination = "https://script.google.com/macros/s/AKfycbxBZzVFRzSJ8nl1AgGLtLyCrugqPGTH85eD5fdq3WqQyx22hWlXxcii4e5Vu3EPIgnB/exec?page=visitsummary";
-      const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-      if (standalone) window.location.replace(destination);
+      const destination = "https://script.google.com/macros/s/AKfycbyzPedzp68sRXvMBMDkjVng8cy1yqh3v8mKtEqmbgyUyk5cVH5Z2qobgABIp59Cj5_R2Q/exec";
+      const sessionStorageKey = "kumonAssistantDashboardSignedSession";
+      const fragment = new URLSearchParams(window.location.hash.slice(1));
+      const callbackSession = fragment.get("assistant-session");
+      const clearSession = fragment.has("clear-assistant-session");
+
+      function readStoredSession() {
+        try {
+          return window.localStorage.getItem(sessionStorageKey) || "";
+        } catch (error) {
+          return "";
+        }
+      }
+
+      function storeSession(sessionToken) {
+        try {
+          window.localStorage.setItem(sessionStorageKey, sessionToken);
+        } catch (error) {
+          // The current authorization can continue without persistence.
+        }
+      }
+
+      function removeStoredSession() {
+        try {
+          window.localStorage.removeItem(sessionStorageKey);
+        } catch (error) {
+          // No stored session is available to clear.
+        }
+      }
+
+      function assistantDestination(sessionToken) {
+        return sessionToken
+          ? destination + "?session=" + encodeURIComponent(sessionToken)
+          : destination;
+      }
+
+      if (callbackSession) {
+        storeSession(callbackSession);
+        window.history.replaceState(null, "", window.location.pathname);
+        window.location.replace(assistantDestination(callbackSession));
+      } else if (clearSession) {
+        removeStoredSession();
+        window.history.replaceState(null, "", window.location.pathname);
+        window.location.replace(destination);
+      } else {
+        const storedSession = readStoredSession();
+        const standalone =
+          window.matchMedia("(display-mode: standalone)").matches ||
+          window.navigator.standalone === true;
+
+        if (standalone) {
+          window.location.replace(assistantDestination(storedSession));
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+          document.getElementById("open-assistant-dashboard").href =
+            assistantDestination(storedSession);
+        });
+      }
     })();
   </script>
   <style>
@@ -52,7 +108,7 @@
     <img src="assistant-dashboard.png" alt="Assistant Dashboard">
     <h1>Assistant Dashboard</h1>
     <p>Add this page to your Home Screen for convenient access to the Kumon Assistant Dashboard.</p>
-    <a id="open-assistant-dashboard" href="https://script.google.com/macros/s/AKfycbxBZzVFRzSJ8nl1AgGLtLyCrugqPGTH85eD5fdq3WqQyx22hWlXxcii4e5Vu3EPIgnB/exec?page=visitsummary">Open Assistant Dashboard</a>
+    <a id="open-assistant-dashboard" href="https://script.google.com/macros/s/AKfycbyzPedzp68sRXvMBMDkjVng8cy1yqh3v8mKtEqmbgyUyk5cVH5Z2qobgABIp59Cj5_R2Q/exec">Open Assistant Dashboard</a>
   </main>
 </body>
 </html>
