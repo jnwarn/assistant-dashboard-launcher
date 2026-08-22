@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Assistant Dashboard</title>
+  <meta name="theme-color" content="#bcefd9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Assistant Dashboard">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="assistant-dashboard.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assistant-dashboard.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    (() => {
+      const destination = "https://script.google.com/macros/s/AKfycbxBZzVFRzSJ8nl1AgGLtLyCrugqPGTH85eD5fdq3WqQyx22hWlXxcii4e5Vu3EPIgnB/exec?page=visitsummary";
+      const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      if (standalone) window.location.replace(destination);
+    })();
+  </script>
+  <style>
+    :root { color-scheme: light; font-family: Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #edfbf5;
+      color: #252525;
+      text-align: center;
+    }
+    main { width: min(420px, 100%); }
+    img { width: 132px; height: 132px; border-radius: 28px; }
+    h1 { margin: 20px 0 10px; font-size: 30px; }
+    p { margin: 0 0 24px; line-height: 1.5; color: #555; }
+    a {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: #64bf96;
+      color: #17372a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="assistant-dashboard.png" alt="Assistant Dashboard">
+    <h1>Assistant Dashboard</h1>
+    <p>Add this page to your Home Screen for convenient access to the Kumon Assistant Dashboard.</p>
+    <a id="open-assistant-dashboard" href="https://script.google.com/macros/s/AKfycbxBZzVFRzSJ8nl1AgGLtLyCrugqPGTH85eD5fdq3WqQyx22hWlXxcii4e5Vu3EPIgnB/exec?page=visitsummary">Open Assistant Dashboard</a>
+  </main>
+</body>
+</html>
+
